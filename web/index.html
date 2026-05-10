@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天玑 A 股多因子投研 Agent</title>
+<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--card:#161b22;--card-hover:#1c2333;--border:#30363d;
+  --text:#c9d1d9;--text2:#8b949e;--text3:#484f58;
+  --accent:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;--orange:#f0883e;
+  --radius:8px;
+}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei','SF Mono','Fira Code',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.app{max-width:1440px;margin:0 auto;padding:20px}
+.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.header h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.header .date{color:var(--text2);font-size:12px}
+.run-btn{padding:10px 32px;border:none;border-radius:6px;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600;transition:.2s}
+.run-btn:hover{opacity:.85}
+.run-btn:disabled{background:var(--border);cursor:not-allowed;opacity:.5}
+.progress{height:3px;background:var(--border);border-radius:2px;margin:12px 0;overflow:hidden}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;transition:width .5s}
+
+/* Agent Cards */
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.agent-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;transition:.2s}
+.agent-card.running{border-color:var(--yellow)}
+.agent-card.done{border-color:var(--green)}
+.agent-card.failed{border-color:var(--red)}
+.agent-card .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot.idle{background:var(--text3)}.dot.running{background:var(--yellow);animation:pulse .8s infinite}.dot.done{background:var(--green)}.dot.failed{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.agent-card .name{font-size:12px;color:var(--text2);margin-bottom:4px}
+.agent-card .val{font-size:15px;font-weight:600}.val.green{color:var(--green)}.val.red{color:var(--red)}
+
+/* Layout */
+.main{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:960px){.main{grid-template-columns:1fr}}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;color:var(--text2);border-bottom:1px solid var(--border);font-weight:500}
+td{padding:8px 10px;border-bottom:1px solid var(--border)}
+tr:hover{background:var(--card-hover)}
+.tag{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.tag.buy{background:rgba(63,185,80,.15);color:var(--green)}.tag.sell{background:rgba(248,81,73,.15);color:var(--red)}
+.tag.pending{background:rgba(210,153,34,.15);color:var(--yellow)}
+.tag.bull{background:rgba(63,185,80,.12);color:var(--green)}.tag.bear{background:rgba(248,81,73,.12);color:var(--red)}.tag.neutral{background:rgba(139,148,158,.12);color:var(--text2)}
+
+/* Heat bar */
+.heat-bar{width:50px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
+.heat-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red))}
+
+/* Alerts */
+.alert-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.15);border-radius:6px;margin-bottom:8px;font-size:13px;line-height:1.4}
+.alert-item .icon{color:var(--red);flex-shrink:0}
+.alert-item.info{background:rgba(88,166,255,.06);border-color:rgba(88,166,255,.15)}
+.alert-item.info .icon{color:var(--accent)}
+
+/* Log */
+.log-box{background:#010409;border:1px solid var(--border);border-radius:6px;padding:12px 14px;font-family:'SF Mono','Fira Code',Consolas,monospace;font-size:12px;line-height:1.8;max-height:240px;overflow-y:auto}
+.log-box .done{color:var(--green)}.log-box .fail{color:var(--red)}.log-box .running{color:var(--yellow)}
+.log-box .default{color:var(--text3)}
+
+/* Signals */
+.signal-card{padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;transition:.2s}
+.signal-card:hover{border-color:var(--accent)}
+.signal-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.signal-card .code{color:var(--accent);font-weight:700;font-size:15px}
+.signal-card .meta{display:flex;gap:12px;margin:6px 0;font-size:12px;color:var(--text2)}
+.signal-card .reason{font-size:12px;color:var(--text2);line-height:1.4}
+.signal-card .actions{display:flex;gap:8px;margin-top:10px}
+.btn-sm{padding:4px 14px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:12px;cursor:pointer;transition:.2s}
+.btn-sm:hover{background:var(--card-hover)}
+.btn-sm.confirm{background:rgba(63,185,80,.15);border-color:rgba(63,185,80,.3);color:var(--green)}
+
+/* Summary */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
+.stat{text-align:center;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.stat .label{font-size:11px;color:var(--text2);margin-bottom:2px}.stat .value{font-size:20px;font-weight:700}
+
+/* Tabs */
+.tabs{display:flex;gap:0;margin-bottom:16px}
+.tab{padding:8px 20px;font-size:13px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text2);transition:.2s}
+.tab:first-child{border-radius:6px 0 0 6px}.tab:last-child{border-radius:0 6px 6px 0}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:hover:not(.active){background:var(--card-hover)}
+
+/* Empty */
+.empty{text-align:center;padding:30px;color:var(--text3);font-size:13px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>天玑 A 股多因子投研 Agent</h1>
+      <div class="date">{{ currentDate }}</div>
+    </div>
+    <button class="run-btn" :disabled="running" @click="runPipeline">
+      {{ running ? '运行中...' : '▶ 运行全流程' }}
+    </button>
+  </div>
+
+  <div class="progress" v-if="running"><div class="fill" :style="{width: progress+'%'}"></div></div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab" :class="{active: tab==='dashboard'}" @click="tab='dashboard'">总览</div>
+    <div class="tab" :class="{active: tab==='signals'}" @click="tab='signals'">信号中心</div>
+    <div class="tab" :class="{active: tab==='opinion'}" @click="tab='opinion'">舆论监控</div>
+    <div class="tab" :class="{active: tab==='market'}" @click="tab='market'">市场扫描</div>
+  </div>
+
+  <!-- Dashboard Tab -->
+  <div v-show="tab==='dashboard'">
+    <!-- Agent Cards -->
+    <div class="agents">
+      <div v-for="a in agentCards" :key="a.name" class="agent-card" :class="a.status">
+        <div class="name"><span class="dot" :class="a.status"></span>{{ a.name }}</div>
+        <div class="val" :class="a.valClass">{{ a.val }}</div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary" v-if="results.stock_count">
+      <div class="stat"><div class="label">扫描股票</div><div class="value green">{{ results.stock_count || 0 }}</div></div>
+      <div class="stat"><div class="label">交易信号</div><div class="value">{{ (results.signals||[]).length }}</div></div>
+      <div class="stat"><div class="label">热度排行</div><div class="value">{{ (results.heat_ranking||[]).length }}</div></div>
+      <div class="stat"><div class="label">风险等级</div><div class="value" :style="{color: riskColor}">{{ results.risk_level || '-' }}</div></div>
+      <div class="stat"><div class="label">预警</div><div class="value red">{{ (results.all_alerts||[]).length }}</div></div>
+    </div>
+
+    <div class="main">
+      <!-- Left: Logs + Alerts -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📋 运行日志</div>
+          <div class="log-box" ref="logBox">
+            <div v-for="(l,i) in logs" :key="i" :class="logClass(l)" v-text="l"></div>
+            <div v-if="logs.length===0" class="default">点击「运行全流程」开始...</div>
+          </div>
+        </div>
+
+        <!-- Recent Signals -->
+        <div class="card" v-if="(results.signals||[]).length">
+          <div class="card-title">📊 交易信号（{{ (results.signals||[]).length }} 条）</div>
+          <div v-for="s in (results.signals||[]).slice(0,5)" :key="s.code" class="signal-card">
+            <div class="top">
+              <span><span class="code">{{ s.code }}</span> <span style="color:var(--text2)">{{ s.stock }}</span></span>
+              <span class="tag" :class="s.action==='买入'?'buy':'sell'">{{ s.action }}</span>
+            </div>
+            <div class="meta">
+              <span>价格: {{ s.price }}</span>
+              <span>置信度: {{ s.confidence }}%</span>
+              <span>风险: {{ s.risk_score }}</span>
+            </div>
+            <div class="reason">{{ s.reason }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Heat Ranking -->
+      <div>
+        <div class="card">
+          <div class="card-title">🔥 舆论热度排行</div>
+          <table>
+            <tr><th>#</th><th>股票</th><th>热度</th><th>情绪</th></tr>
+            <tr v-for="r in (results.heat_ranking||[]).slice(0,10)" :key="r.stock">
+              <td>{{ r.rank }}</td>
+              <td>{{ r.stock }}</td>
+              <td>
+                {{ r.heat }}
+                <span class="heat-bar"><span class="fill" :style="{width:r.heat+'%'}"></span></span>
+              </td>
+              <td><span class="tag" :class="sentTag(r.sentiment)">{{ r.sentiment }}</span></td>
+            </tr>
+          </table>
+          <div v-if="(results.heat_ranking||[]).length===0" class="empty">暂无热度数据</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signals Tab -->
+  <div v-show="tab==='signals'">
+    <div class="summary" v-if="(results.signals||[]).length">
+      <div class="stat"><div class="label">总信号</div><div class="value">{{ (results.signals||[]).length }}</div></div>
+      <div class="stat"><div class="label">买入</div><div class="value green">{{ buyCount }}</div></div>
+      <div class="stat"><div class="label">卖出</div><div class="value red">{{ sellCount }}</div></div>
+    </div>
+    <div v-for="s in (results.signals||[])" :key="s.code+s.action" class="signal-card">
+      <div class="top">
+        <span><span class="code">{{ s.code }}</span> <span style="color:var(--text2)">{{ s.stock }}</span></span>
+        <span class="tag" :class="s.action==='买入'?'buy':'sell'">{{ s.action }}</span>
+      </div>
+      <div class="meta">
+        <span>价格: {{ s.price }}</span>
+        <span>置信度: {{ s.confidence }}%</span>
+        <span>止损: {{ s.stop_loss || '-' }}</span>
+        <span>仓位: {{ s.position_size || '-' }}</span>
+      </div>
+      <div class="reason">{{ s.reason }}</div>
+      <div class="actions">
+        <button class="btn-sm confirm">确认执行</button>
+        <button class="btn-sm">忽略</button>
+      </div>
+    </div>
+    <div v-if="(results.signals||[]).length===0" class="empty">暂无交易信号，请先运行全流程</div>
+  </div>
+
+  <!-- Opinion Tab -->
+  <div v-show="tab==='opinion'">
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">🔥 热门股票排行</div>
+      <table>
+        <tr><th>#</th><th>股票</th><th>代码</th><th>热度</th><th>提及次数</th><th>看多率</th><th>情绪</th></tr>
+        <tr v-for="r in (results.heat_ranking||[])" :key="r.stock">
+          <td>{{ r.rank }}</td>
+          <td>{{ r.stock }}</td>
+          <td style="color:var(--accent)">{{ r.code }}</td>
+          <td>{{ r.heat }} <span class="heat-bar"><span class="fill" :style="{width:r.heat+'%'}"></span></span></td>
+          <td>{{ r.mentions || 1 }}</td>
+          <td>{{ (r.sentiment_ratio*100).toFixed(0) }}%</td>
+          <td><span class="tag" :class="sentTag(r.sentiment)">{{ r.sentiment }}</span></td>
+        </tr>
+      </table>
+      <div v-if="(results.heat_ranking||[]).length===0" class="empty">暂无热度数据</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚨 舆论预警</div>
+      <div v-for="(a,i) in (results.all_alerts||[])" :key="i" class="alert-item" :class="a.includes('高热')?'':'info'">
+        <span class="icon">⚠</span> {{ a }}
+      </div>
+      <div v-if="(results.all_alerts||[]).length===0" class="empty">暂无预警</div>
+    </div>
+  </div>
+
+  <!-- Market Tab -->
+  <div v-show="tab==='market'">
+    <div class="card">
+      <div class="card-title">📈 市场扫描结果（{{ results.trade_date || '-' }}）</div>
+      <table v-if="marketData.length">
+        <tr><th>代码</th><th>今收</th><th>涨跌%</th><th>成交量</th><th>成交额</th></tr>
+        <tr v-for="s in marketData" :key="s.ts_code">
+          <td style="color:var(--accent)">{{ s.ts_code }}</td>
+          <td>{{ s.close }}</td>
+          <td :style="{color: s.pct_chg>0?'var(--green)':s.pct_chg<0?'var(--red)':'var(--text2)'}">
+            {{ s.pct_chg>0?'+':'' }}{{ s.pct_chg }}%
+          </td>
+          <td>{{ formatVol(s.vol) }}</td>
+          <td>{{ formatAmt(s.amount) }}</td>
+        </tr>
+      </table>
+      <div v-else class="empty">暂无市场数据，请先运行数据采集</div>
+    </div>
+
+    <div class="card" style="margin-top:16px" v-if="(results.patterns||[]).length">
+      <div class="card-title">🔍 技术形态信号</div>
+      <table>
+        <tr><th>代码</th><th>形态</th><th>强度</th><th>涨跌%</th></tr>
+        <tr v-for="p in results.patterns" :key="p.ts_code+p.pattern">
+          <td style="color:var(--accent)">{{ p.ts_code }}</td>
+          <td>{{ p.pattern }}</td>
+          <td><span class="tag" :class="p.strength==='强'?'buy':'neutral'">{{ p.strength }}</span></td>
+          <td :style="{color: p.pct_chg>0?'var(--green)':'var(--red)'}">{{ p.pct_chg }}%</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const{createApp,ref,computed,onMounted,nextTick}=Vue;
+createApp({
+  setup(){
+    const tab=ref('dashboard');
+    const running=ref(false);
+    const progress=ref(0);
+    const logs=ref([]);
+    const agentsStatus=ref({});
+    const results=ref({});
+    const currentDate=ref(new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'long'}));
+
+    const buyCount=computed(()=>(results.value.signals||[]).filter(s=>s.action==='买入').length);
+    const sellCount=computed(()=>(results.value.signals||[]).filter(s=>s.action==='卖出').length);
+    const riskColor=computed(()=>{
+      const r=results.value.risk_level||'';
+      if(r.includes('高'))return'var(--red)';if(r.includes('中'))return'var(--yellow)';return'var(--green)';
+    });
+
+    const marketData=computed(()=>{
+      const d=results.value.daily_data;
+      if(!d||!Array.isArray(d))return[];
+      return d.slice(0,30).map(r=>({
+        ts_code:r.ts_code,close:r.close,pct_chg:r.pct_chg,vol:r.vol||0,amount:r.amount||0,
+      }));
+    });
+
+    const agentCards=computed(()=>{
+      const names=['数据 Agent','舆论 Agent','分析 Agent','策略 Agent','风控 Agent','执行 Agent'];
+      const vals={
+        '数据 Agent':results.value.stock_count?`${results.value.stock_count}只`:'待运行',
+        '舆论 Agent':(results.value.heat_ranking||[]).length?`TOP:${(results.value.heat_ranking||[])[0]?.stock||''}`:'待运行',
+        '分析 Agent':(results.value.patterns||[]).length?`${(results.value.patterns||[]).length}个形态`:'待运行',
+        '策略 Agent':(results.value.target_pool||[]).length?`${(results.value.target_pool||[]).length}个标的`:'待运行',
+        '风控 Agent':results.value.risk_level||'待运行',
+        '执行 Agent':(results.value.orders||[]).length?`${(results.value.orders||[]).length}个指令`:'待运行',
+      };
+      return names.map(n=>{
+        const st=agentsStatus.value[n]||'idle';
+        const v=vals[n]||'待运行';
+        return{name:n,val:v,status:st,valClass:st==='done'?'green':st==='failed'?'red':''};
+      });
+    });
+
+    const sentTag=(s)=>s==='看多'?'bull':s==='看空'?'bear':'neutral';
+    const logClass=(l)=>l.includes('✅')?'done':l.includes('❌')?'fail':l.includes('──')?'running':'default';
+    const formatVol=(v)=>v>=1e4?(v/1e4).toFixed(1)+'万':(v||0).toString();
+    const formatAmt=(v)=>v>=1e8?(v/1e8).toFixed(1)+'亿':v>=1e4?(v/1e4).toFixed(0)+'万':(v||0).toString();
+
+    const runPipeline=async()=>{await fetch('/api/run',{method:'POST'})};
+
+    const poll=async()=>{
+      try{
+        const r=await fetch('/api/status');
+        const d=await r.json();
+        running.value=d.running;
+        progress.value=d.progress;
+        logs.value=d.logs||[];
+        agentsStatus.value=d.agents_status||{};
+        if(d.results&&Object.keys(d.results).length){
+          results.value=d.results;
+        }
+        await nextTick();
+        const box=document.querySelector('.log-box');
+        if(box)box.scrollTop=box.scrollHeight;
+      }catch(e){}
+    };
+
+    onMounted(()=>{setInterval(poll,800);poll();});
+
+    return{tab,running,progress,logs,results,agentsStatus,currentDate,agentCards,buyCount,sellCount,riskColor,marketData,
+      sentTag,logClass,formatVol,formatAmt,runPipeline};
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
