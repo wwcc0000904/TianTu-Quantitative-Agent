@@ -1,9 +1,10 @@
-"""天玑投研 Agent - 舆论 Agent（淘股吧 + 东方财富爬虫）"""
+"""天玑投研 Agent - 舆论 Agent（淘股吧 + 东方财富爬虫 + DeepSeek 情感分析）"""
 import requests
 import re
 from datetime import datetime
 from agents.base_agent import BaseAgent
 from core.types import AgentRole
+from llm.deepseek_client import DeepSeekClient
 
 
 # ── User-Agent 池，防反爬 ──
@@ -38,11 +39,17 @@ class OpinionAgent(BaseAgent):
         hot_topics.extend(tg_topics)
         self.log(f"淘股吧: {len(tg_topics)} 条", "info")
 
-        # 3. 生成热度排行
+        # 3. DeepSeek 情感分析（替换原来的简单猜测）
+        self.log("DeepSeek 帖子情感分析...", "step")
+        hot_topics = self._deepseek_sentiment(hot_topics)
+        deepseek_ok = sum(1 for t in hot_topics if t.get("llm_done"))
+        self.log(f"LLM 情感分析完成: {deepseek_ok}/{len(hot_topics)} 条", "info")
+
+        # 4. 生成热度排行
         ranking = self._build_ranking(hot_topics)
         self.log(f"热度排行 TOP5: {[r['stock'] for r in ranking[:5]]}", "info")
 
-        # 4. 生成预警
+        # 5. 生成预警
         alerts = self._check_alerts(ranking)
 
         ctx["hot_topics"] = hot_topics
@@ -127,6 +134,39 @@ class OpinionAgent(BaseAgent):
             topics = self._mock_taoguba_topics()
         return topics
 
+    def _deepseek_sentiment(self, topics: list) -> list:
+        """用 DeepSeek 分析帖子情感，替代简单热度猜测"""
+        client = DeepSeekClient()
+        # 检查是否有 API key
+        import os
+        if not os.environ.get("DEEPSEEK_API_KEY"):
+            self.log("未配置 DEEPSEEK_API_KEY，使用热度猜测", "warn")
+            for t in topics:
+                t["llm_sentiment"] = self._guess_sentiment(t.get("heat", 50))
+                t["llm_confidence"] = 50
+                t["llm_done"] = False
+            return topics
+
+        for t in topics:
+            try:
+                title = t.get("stock", "")
+                source = t.get("source", "")
+                heat = t.get("heat", 50)
+                result = client.analyze_sentiment(title, source, heat)
+                t["llm_sentiment"] = result.get("sentiment", "中性")
+                t["llm_confidence"] = result.get("confidence", 50)
+                t["llm_target"] = result.get("target_stock", "")
+                t["llm_reason"] = result.get("reason", "")
+                t["llm_done"] = True
+                # 同步更新 sentiment 字段，方便下游消费
+                t["sentiment"] = t["llm_sentiment"]
+            except Exception as e:
+                self.log(f"LLM 分析失败 [{t.get('stock','')}]: {e}", "warn")
+                t["llm_sentiment"] = self._guess_sentiment(t.get("heat", 50))
+                t["llm_confidence"] = 50
+                t["llm_done"] = False
+        return topics
+
     def _mock_eastmoney_topics(self) -> list:
         """东方财富模拟数据"""
         stocks = [
@@ -162,25 +202,43 @@ class OpinionAgent(BaseAgent):
         return "中性"
 
     def _build_ranking(self, topics: list) -> list:
-        """聚合热度排行（同名股票合并）"""
+        """聚合热度排行（同名股票合并），优先使用 LLM 情感分析结果"""
         merged = {}
         for t in topics:
             key = t["stock"]
             if key not in merged:
-                merged[key] = {"stock": t["stock"], "code": t["code"], "heat": 0, "mentions": 0, "sentiments": []}
+                merged[key] = {
+                    "stock": t["stock"], "code": t["code"],
+                    "heat": 0, "mentions": 0,
+                    "sentiments": [], "llm_confidence_sum": 0, "llm_count": 0,
+                }
             merged[key]["heat"] += t.get("heat", 0)
             merged[key]["mentions"] += 1
             merged[key]["sentiments"].append(t.get("sentiment", "中性"))
             if t.get("code") and not merged[key]["code"]:
                 merged[key]["code"] = t["code"]
+            # 统计 LLM 分析结果
+            if t.get("llm_done"):
+                merged[key]["llm_confidence_sum"] += t.get("llm_confidence", 50)
+                merged[key]["llm_count"] += 1
 
-        # 统计情绪
         for m in merged.values():
             sents = m["sentiments"]
-            bullish = sents.count("看多")
-            total = len(sents) or 1
-            m["sentiment_ratio"] = round(bullish / total, 2)
-            m["sentiment"] = "看多" if bullish > total / 2 else ("看空" if bullish == 0 else "中性")
+            # 如果某条帖子有 LLM 结果则优先用 LLM，否则用聚合计数
+            if m["llm_count"] > 0:
+                bullish = sents.count("看多")
+                bearish = sents.count("看空")
+                total = len(sents) or 1
+                m["llm_used"] = True
+                m["avg_confidence"] = round(m["llm_confidence_sum"] / m["llm_count"], 1)
+                m["sentiment"] = "看多" if bullish > bearish else ("看空" if bearish > bullish else "中性")
+                m["sentiment_ratio"] = round(bullish / total, 2)
+            else:
+                m["llm_used"] = False
+                bullish = sents.count("看多")
+                total = len(sents) or 1
+                m["sentiment_ratio"] = round(bullish / total, 2)
+                m["sentiment"] = "看多" if bullish > total / 2 else ("看空" if bullish == 0 else "中性")
             del m["sentiments"]
 
         ranking = sorted(merged.values(), key=lambda x: x["heat"], reverse=True)

@@ -123,6 +123,33 @@ CREATE TABLE IF NOT EXISTS backtest_results (
     max_drawdown REAL, sharpe_ratio REAL,
     win_rate REAL, total_trades INTEGER
 );
+
+-- 持仓账户
+CREATE TABLE IF NOT EXISTS holdings (
+    ts_code TEXT NOT NULL,
+    stock_name TEXT,
+    quantity INTEGER NOT NULL DEFAULT 0,
+    cost_price REAL NOT NULL DEFAULT 0,
+    buy_date TEXT,
+    strategy TEXT DEFAULT '多因子模型',
+    note TEXT,
+    PRIMARY KEY (ts_code)
+);
+
+-- 账户资金
+CREATE TABLE IF NOT EXISTS account_balance (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    total_capital REAL NOT NULL DEFAULT 1000000,
+    available_cash REAL NOT NULL DEFAULT 1000000,
+    updated_at TEXT
+);
+
+-- 重点关注股票
+CREATE TABLE IF NOT EXISTS watchlist (
+    ts_code TEXT NOT NULL PRIMARY KEY,
+    stock_name TEXT,
+    added_at TEXT
+);
 """
 
 

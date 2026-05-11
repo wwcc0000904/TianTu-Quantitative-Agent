@@ -10,31 +10,31 @@
 :root{
   --bg:#0d1117;--card:#161b22;--card-hover:#1c2333;--border:#30363d;
   --text:#c9d1d9;--text2:#8b949e;--text3:#484f58;
-  --accent:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;--orange:#f0883e;
+  --accent:#58a6ff;--green:#e74c3c;--red:#3fb950;--yellow:#d29922;--orange:#f0883e;
   --radius:8px;
 }
 body{font-family:-apple-system,'PingFang SC','Microsoft YaHei','SF Mono','Fira Code',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
 .app{max-width:1440px;margin:0 auto;padding:20px}
 .header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;gap:10px}
-.header h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.header h1{font-size:22px;background:linear-gradient(135deg,var(--accent),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
 .header .date{color:var(--text2);font-size:12px}
 .run-btn{padding:10px 32px;border:none;border-radius:6px;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600;transition:.2s}
 .run-btn:hover{opacity:.85}
 .run-btn:disabled{background:var(--border);cursor:not-allowed;opacity:.5}
 .progress{height:3px;background:var(--border);border-radius:2px;margin:12px 0;overflow:hidden}
-.progress .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;transition:width .5s}
+.progress .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--yellow));border-radius:2px;transition:width .5s}
 
 /* Agent Cards */
 .agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
 .agent-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;transition:.2s}
 .agent-card.running{border-color:var(--yellow)}
-.agent-card.done{border-color:var(--green)}
-.agent-card.failed{border-color:var(--red)}
+.agent-card.done{border-color:var(--red)}
+.agent-card.failed{border-color:var(--green)}
 .agent-card .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.dot.idle{background:var(--text3)}.dot.running{background:var(--yellow);animation:pulse .8s infinite}.dot.done{background:var(--green)}.dot.failed{background:var(--red)}
+.dot.idle{background:var(--text3)}.dot.running{background:var(--yellow);animation:pulse .8s infinite}.dot.done{background:var(--red)}.dot.failed{background:var(--green)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .agent-card .name{font-size:12px;color:var(--text2);margin-bottom:4px}
-.agent-card .val{font-size:15px;font-weight:600}.val.green{color:var(--green)}.val.red{color:var(--red)}
+.agent-card .val{font-size:15px;font-weight:600}.val.green{color:var(--red)}.val.red{color:var(--green)}
 
 /* Layout */
 .main{display:grid;grid-template-columns:2fr 1fr;gap:16px}
@@ -50,13 +50,13 @@ th{text-align:left;padding:8px 10px;color:var(--text2);border-bottom:1px solid v
 td{padding:8px 10px;border-bottom:1px solid var(--border)}
 tr:hover{background:var(--card-hover)}
 .tag{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
-.tag.buy{background:rgba(63,185,80,.15);color:var(--green)}.tag.sell{background:rgba(248,81,73,.15);color:var(--red)}
+.tag.buy{background:rgba(231,76,60,.15);color:var(--green)}.tag.sell{background:rgba(63,185,80,.15);color:var(--red)}
 .tag.pending{background:rgba(210,153,34,.15);color:var(--yellow)}
-.tag.bull{background:rgba(63,185,80,.12);color:var(--green)}.tag.bear{background:rgba(248,81,73,.12);color:var(--red)}.tag.neutral{background:rgba(139,148,158,.12);color:var(--text2)}
+.tag.bull{background:rgba(231,76,60,.12);color:var(--green)}.tag.bear{background:rgba(63,185,80,.12);color:var(--red)}.tag.neutral{background:rgba(139,148,158,.12);color:var(--text2)}
 
 /* Heat bar */
 .heat-bar{width:50px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
-.heat-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red))}
+.heat-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green))}
 
 /* Alerts */
 .alert-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:rgba(248,81,73,.06);border:1px solid rgba(248,81,73,.15);border-radius:6px;margin-bottom:8px;font-size:13px;line-height:1.4}
@@ -66,7 +66,7 @@ tr:hover{background:var(--card-hover)}
 
 /* Log */
 .log-box{background:#010409;border:1px solid var(--border);border-radius:6px;padding:12px 14px;font-family:'SF Mono','Fira Code',Consolas,monospace;font-size:12px;line-height:1.8;max-height:240px;overflow-y:auto}
-.log-box .done{color:var(--green)}.log-box .fail{color:var(--red)}.log-box .running{color:var(--yellow)}
+.log-box .done{color:var(--red)}.log-box .fail{color:var(--green)}.log-box .running{color:var(--yellow)}
 .log-box .default{color:var(--text3)}
 
 /* Signals */
@@ -79,7 +79,7 @@ tr:hover{background:var(--card-hover)}
 .signal-card .actions{display:flex;gap:8px;margin-top:10px}
 .btn-sm{padding:4px 14px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:12px;cursor:pointer;transition:.2s}
 .btn-sm:hover{background:var(--card-hover)}
-.btn-sm.confirm{background:rgba(63,185,80,.15);border-color:rgba(63,185,80,.3);color:var(--green)}
+.btn-sm.confirm{background:rgba(63,185,80,.15);border-color:rgba(63,185,80,.3);color:var(--red)}
 
 /* Summary */
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
@@ -95,6 +95,63 @@ tr:hover{background:var(--card-hover)}
 
 /* Empty */
 .empty{text-align:center;padding:30px;color:var(--text3);font-size:13px}
+
+/* Role Tags */
+.role-tag{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.role-tag.leader{background:rgba(231,76,60,.15);color:var(--green)}
+.role-tag.core{background:rgba(210,153,34,.15);color:var(--yellow)}
+.role-tag.scout{background:rgba(63,185,80,.15);color:var(--red)}
+
+/* Sector select */
+.sector-select{padding:6px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;cursor:pointer;margin-bottom:12px}
+
+/* Account */
+.pnl{font-weight:600}
+.pnl.up{color:var(--green)}.pnl.down{color:var(--red)}
+.cost-price{color:var(--yellow);font-weight:600;font-size:13px}
+.current-price{font-weight:600;font-size:14px}
+.account-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.account-stat{text-align:center;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.account-stat .label{font-size:11px;color:var(--text2);margin-bottom:4px}
+.account-stat .value{font-size:18px;font-weight:700}
+
+/* Market Overview */
+.mo-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.mo-stat{text-align:center;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.mo-stat .label{font-size:11px;color:var(--text2);margin-bottom:4px}
+.mo-stat .value{font-size:20px;font-weight:700}
+.chart-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:960px){.chart-row{grid-template-columns:1fr}}
+.chart-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.chart-box .chart-title{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.chart-box .chart-title .pct{font-size:12px}
+svg.chart{width:100%;height:80px;display:block}
+svg.chart polyline{fill:none;stroke-width:1.5}
+svg.chart .grid{stroke:var(--border);stroke-width:0.5;stroke-dasharray:3,3}
+
+/* Watchlist */
+.wl-form{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.wl-input{padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;flex:1;min-width:140px}
+.wl-input:focus{outline:none;border-color:var(--accent)}
+.wl-btn{padding:8px 20px;border:none;border-radius:6px;font-size:13px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600;transition:.2s}
+.wl-btn:hover{opacity:.85}
+.analysis-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.analysis-card .stock-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.analysis-card .stock-header h3{font-size:16px;color:var(--accent)}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:768px){.analysis-grid{grid-template-columns:1fr}}
+.analysis-section{background:rgba(0,0,0,.2);border-radius:6px;padding:12px}
+.analysis-section h4{font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:500}
+.point-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid var(--border)}
+.point-row:last-child{border:none}
+.point-price{font-weight:600;color:var(--accent)}
+.point-strength{padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600}
+.point-strength.strong{background:rgba(231,76,60,.15);color:var(--green)}
+.point-strength.medium{background:rgba(210,153,34,.15);color:var(--yellow)}
+.trend-tag{padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600}
+.trend-tag.up{background:rgba(231,76,60,.15);color:var(--green)}
+.trend-tag.down{background:rgba(63,185,80,.15);color:var(--red)}
+.trend-tag.flat{background:rgba(139,148,158,.12);color:var(--text2)}
 </style>
 </head>
 <body>
@@ -118,6 +175,11 @@ tr:hover{background:var(--card-hover)}
     <div class="tab" :class="{active: tab==='signals'}" @click="tab='signals'">信号中心</div>
     <div class="tab" :class="{active: tab==='opinion'}" @click="tab='opinion'">舆论监控</div>
     <div class="tab" :class="{active: tab==='market'}" @click="tab='market'">市场扫描</div>
+    <div class="tab" :class="{active: tab==='sectors'}" @click="tab='sectors'">热门板块</div>
+    <div class="tab" :class="{active: tab==='account'}" @click="tab='account';loadAccount()">账户持仓</div>
+    <div class="tab" :class="{active: tab==='overview'}" @click="tab='overview';loadMarketOverview()">市场全貌</div>
+    <div class="tab" :class="{active: tab==='watchlist'}" @click="tab='watchlist';loadWatchlist()">重点关注</div>
+    <div class="tab" :class="{active: tab==='backtest'}" @click="tab='backtest'">回测分析</div>
   </div>
 
   <!-- Dashboard Tab -->
@@ -134,9 +196,10 @@ tr:hover{background:var(--card-hover)}
     <div class="summary" v-if="results.stock_count">
       <div class="stat"><div class="label">扫描股票</div><div class="value green">{{ results.stock_count || 0 }}</div></div>
       <div class="stat"><div class="label">交易信号</div><div class="value">{{ (results.signals||[]).length }}</div></div>
+      <div class="stat"><div class="label">指标信号</div><div class="value" style="color:var(--accent)">{{ (results.indicator_signals||[]).length }}</div></div>
       <div class="stat"><div class="label">热度排行</div><div class="value">{{ (results.heat_ranking||[]).length }}</div></div>
       <div class="stat"><div class="label">风险等级</div><div class="value" :style="{color: riskColor}">{{ results.risk_level || '-' }}</div></div>
-      <div class="stat"><div class="label">预警</div><div class="value red">{{ (results.all_alerts||[]).length }}</div></div>
+      <div class="stat"><div class="label">预警</div><div class="value red">{{ (results.opinion_alerts||[]).length }}</div></div>
     </div>
 
     <div class="main">
@@ -215,6 +278,23 @@ tr:hover{background:var(--card-hover)}
       </div>
     </div>
     <div v-if="(results.signals||[]).length===0" class="empty">暂无交易信号，请先运行全流程</div>
+
+    <!-- LLM Reports -->
+    <div class="card" style="margin-top:16px" v-if="(results.llm_reports||[]).length">
+      <div class="card-title">📄 AI 研报分析（DeepSeek）</div>
+      <div v-for="r in results.llm_reports" :key="r.ts_code" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+        <div style="color:var(--accent);font-weight:600;">{{ r.name }} ({{ r.ts_code }})</div>
+        <div style="display:flex;gap:16px;margin:4px 0;flex-wrap:wrap;color:var(--text2);">
+          <span v-if="r.revenue_growth">营收: {{ r.revenue_growth }}</span>
+          <span v-if="r.profit_growth">利润: {{ r.profit_growth }}</span>
+          <span v-if="r.roe">ROE: {{ r.roe }}</span>
+        </div>
+        <div v-if="r.overall_assessment" style="margin:2px 0;">
+          <span class="tag" :class="r.overall_assessment==='正面'?'bull':r.overall_assessment==='负面'?'bear':'neutral'">{{ r.overall_assessment }}</span>
+        </div>
+        <div v-if="r.key_point" style="color:var(--text2);margin-top:2px;">{{ r.key_point }}</div>
+      </div>
+    </div>
   </div>
 
   <!-- Opinion Tab -->
@@ -222,7 +302,7 @@ tr:hover{background:var(--card-hover)}
     <div class="card" style="margin-bottom:16px">
       <div class="card-title">🔥 热门股票排行</div>
       <table>
-        <tr><th>#</th><th>股票</th><th>代码</th><th>热度</th><th>提及次数</th><th>看多率</th><th>情绪</th></tr>
+        <tr><th>#</th><th>股票</th><th>代码</th><th>热度</th><th>提及次数</th><th>看多率</th><th>AI 情绪</th><th>置信度</th></tr>
         <tr v-for="r in (results.heat_ranking||[])" :key="r.stock">
           <td>{{ r.rank }}</td>
           <td>{{ r.stock }}</td>
@@ -230,7 +310,11 @@ tr:hover{background:var(--card-hover)}
           <td>{{ r.heat }} <span class="heat-bar"><span class="fill" :style="{width:r.heat+'%'}"></span></span></td>
           <td>{{ r.mentions || 1 }}</td>
           <td>{{ (r.sentiment_ratio*100).toFixed(0) }}%</td>
-          <td><span class="tag" :class="sentTag(r.sentiment)">{{ r.sentiment }}</span></td>
+          <td>
+            <span class="tag" :class="sentTag(r.sentiment)">{{ r.sentiment }}</span>
+            <span v-if="r.llm_used" title="DeepSeek AI分析" style="font-size:10px;">AI</span>
+          </td>
+          <td>{{ r.avg_confidence || '-' }}</td>
         </tr>
       </table>
       <div v-if="(results.heat_ranking||[]).length===0" class="empty">暂无热度数据</div>
@@ -238,10 +322,10 @@ tr:hover{background:var(--card-hover)}
 
     <div class="card">
       <div class="card-title">🚨 舆论预警</div>
-      <div v-for="(a,i) in (results.all_alerts||[])" :key="i" class="alert-item" :class="a.includes('高热')?'':'info'">
+      <div v-for="(a,i) in (results.opinion_alerts||[])" :key="i" class="alert-item" :class="a.includes('高热')?'':'info'">
         <span class="icon">⚠</span> {{ a }}
       </div>
-      <div v-if="(results.all_alerts||[]).length===0" class="empty">暂无预警</div>
+      <div v-if="(results.opinion_alerts||[]).length===0" class="empty">暂无预警</div>
     </div>
   </div>
 
@@ -250,9 +334,10 @@ tr:hover{background:var(--card-hover)}
     <div class="card">
       <div class="card-title">📈 市场扫描结果（{{ results.trade_date || '-' }}）</div>
       <table v-if="marketData.length">
-        <tr><th>代码</th><th>今收</th><th>涨跌%</th><th>成交量</th><th>成交额</th></tr>
+        <tr><th>代码</th><th>名称</th><th>今收</th><th>涨跌%</th><th>成交量</th><th>成交额</th></tr>
         <tr v-for="s in marketData" :key="s.ts_code">
           <td style="color:var(--accent)">{{ s.ts_code }}</td>
+          <td>{{ results.stock_names && results.stock_names[s.ts_code] || '-' }}</td>
           <td>{{ s.close }}</td>
           <td :style="{color: s.pct_chg>0?'var(--green)':s.pct_chg<0?'var(--red)':'var(--text2)'}">
             {{ s.pct_chg>0?'+':'' }}{{ s.pct_chg }}%
@@ -276,7 +361,420 @@ tr:hover{background:var(--card-hover)}
         </tr>
       </table>
     </div>
+
+    <div class="card" style="margin-top:16px" v-if="(results.indicator_signals||[]).length">
+      <div class="card-title">📊 技术指标信号 (MACD/KDJ/RSI/BOLL)</div>
+      <table>
+        <tr><th>代码</th><th>股票</th><th>指标</th><th>信号</th><th>强度</th><th>数值</th></tr>
+        <tr v-for="s in results.indicator_signals" :key="s.ts_code+s.signal">
+          <td style="color:var(--accent)">{{ s.ts_code }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.indicator }}</td>
+          <td :style="{color: s.signal.includes('金叉')||s.signal.includes('超卖')||s.signal.includes('突破')?'var(--green)':s.signal.includes('死叉')||s.signal.includes('超买')||s.signal.includes('跌破')?'var(--red)':'var(--text)'}">
+            {{ s.signal }}
+          </td>
+          <td><span class="tag" :class="s.strength==='强'?'buy':'neutral'">{{ s.strength }}</span></td>
+          <td>{{ s.value }}</td>
+        </tr>
+      </table>
+    </div>
   </div>
+
+  <!-- Sectors Tab -->
+  <div v-show="tab==='sectors'">
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">🔥 热门板块（{{ (results.hot_sectors||[]).length }} 个行业）</div>
+      <table v-if="(results.hot_sectors||[]).length">
+        <tr><th>板块</th><th>股票数</th><th>平均涨幅</th><th>涨/跌</th><th>成交额</th><th>领涨股</th></tr>
+        <tr v-for="s in (results.hot_sectors||[])" :key="s.industry" @click="selectedSector=s.industry" style="cursor:pointer">
+          <td style="color:var(--accent);font-weight:600">{{ s.industry }}</td>
+          <td>{{ s.stock_count }}</td>
+          <td :style="{color: s.avg_pct_chg>0?'var(--green)':s.avg_pct_chg<0?'var(--red)':'var(--text2)'}">
+            {{ s.avg_pct_chg>0?'+':'' }}{{ s.avg_pct_chg }}%
+          </td>
+          <td><span style="color:var(--green)">{{ s.up_count }}</span> / <span style="color:var(--red)">{{ s.down_count }}</span></td>
+          <td>{{ s.total_amount }}亿</td>
+          <td>{{ s.stocks[0] ? s.stocks[0].name + ' ' + (s.stocks[0].pct_chg>0?'+':'') + s.stocks[0].pct_chg + '%' : '-' }}</td>
+        </tr>
+      </table>
+      <div v-else class="empty">暂无板块数据，请先运行全流程</div>
+    </div>
+
+    <div class="card" v-if="selectedSector && sectorStocks.length">
+      <div class="card-title">
+        📋 {{ selectedSector }}（{{ sectorStocks.length }} 只）
+        <span v-if="sectorInfo" style="color:var(--text2);font-weight:400;font-size:12px;margin-left:12px;">
+          均涨 {{ sectorInfo.avg_pct_chg>0?'+':'' }}{{ sectorInfo.avg_pct_chg }}% · 成交 {{ sectorInfo.total_amount }}亿
+        </span>
+      </div>
+      <table>
+        <tr><th>代码</th><th>名称</th><th>现价</th><th>涨跌%</th><th>成交额</th><th>角色</th></tr>
+        <tr v-for="s in sectorStocks" :key="s.ts_code">
+          <td style="color:var(--accent)">{{ s.ts_code }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.close }}</td>
+          <td :style="{color: s.pct_chg>0?'var(--green)':s.pct_chg<0?'var(--red)':'var(--text2)'}">
+            {{ s.pct_chg>0?'+':'' }}{{ s.pct_chg }}%
+          </td>
+          <td>{{ formatAmt(s.amount) }}</td>
+          <td>
+            <span v-if="s.role==='龙头'" class="role-tag leader">龙头</span>
+            <span v-else-if="s.role==='中军'" class="role-tag core">中军</span>
+            <span v-else-if="s.role==='先锋'" class="role-tag scout">先锋</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div v-if="selectedSector && !sectorStocks.length" class="empty">该板块暂无数据</div>
+  </div>
+
+  <!-- Account Tab -->
+  <div v-show="tab==='account'">
+    <div v-if="accountLoading" class="empty">加载中...</div>
+    <div v-else-if="!account.holdings||!account.holdings.length" class="empty">暂无持仓数据</div>
+    <div v-else>
+      <!-- 账户概览 -->
+      <div class="account-summary">
+        <div class="account-stat">
+          <div class="label">总资产</div>
+          <div class="value">{{ account.total_assets?.toLocaleString() }}</div>
+        </div>
+        <div class="account-stat">
+          <div class="label">持仓市值</div>
+          <div class="value" style="color:var(--accent)">{{ account.total_market_value?.toLocaleString() }}</div>
+        </div>
+        <div class="account-stat">
+          <div class="label">总成本</div>
+          <div class="value" style="color:var(--yellow)">{{ account.total_cost?.toLocaleString() }}</div>
+        </div>
+        <div class="account-stat">
+          <div class="label">总盈亏</div>
+          <div class="value" :class="account.total_pnl>=0?'pnl up':'pnl down'">
+            {{ account.total_pnl>=0?'+':'' }}{{ account.total_pnl?.toLocaleString() }}
+            <span style="font-size:12px;">({{ account.total_pnl_pct>=0?'+':'' }}{{ account.total_pnl_pct }}%)</span>
+          </div>
+        </div>
+        <div class="account-stat">
+          <div class="label">可用资金</div>
+          <div class="value">{{ account.available_cash?.toLocaleString() }}</div>
+        </div>
+        <div class="account-stat">
+          <div class="label">仓位</div>
+          <div class="value" :style="{color:account.position_ratio>80?'var(--green)':account.position_ratio>50?'var(--yellow)':'var(--red)'}">
+            {{ account.position_ratio }}%
+          </div>
+        </div>
+      </div>
+
+      <!-- 持仓明细 -->
+      <div class="card">
+        <div class="card-title">📋 持仓明细（{{ account.holding_count }} 只）</div>
+        <table>
+          <tr>
+            <th>股票</th><th>代码</th><th>持仓量</th>
+            <th>成本价</th><th>现价</th><th>今日涨跌</th>
+            <th>市值</th><th>盈亏</th><th>盈亏%</th>
+            <th>买入日期</th><th>策略</th>
+          </tr>
+          <tr v-for="h in account.holdings" :key="h.ts_code">
+            <td style="font-weight:600">{{ h.name }}</td>
+            <td style="color:var(--accent)">{{ h.ts_code }}</td>
+            <td>{{ h.quantity.toLocaleString() }}</td>
+            <td class="cost-price">{{ h.cost_price }}</td>
+            <td class="current-price" :style="{color:h.current_price>h.cost_price?'var(--green)':h.current_price<h.cost_price?'var(--red)':'var(--text)'}">
+              {{ h.current_price }}
+            </td>
+            <td :style="{color:h.pct_chg>0?'var(--green)':h.pct_chg<0?'var(--red)':'var(--text2)'}">
+              {{ h.pct_chg>=0?'+':'' }}{{ h.pct_chg }}%
+            </td>
+            <td>{{ h.market_value.toLocaleString() }}</td>
+            <td class="pnl" :class="h.pnl>=0?'up':'down'">
+              {{ h.pnl>=0?'+':'' }}{{ h.pnl.toLocaleString() }}
+            </td>
+            <td class="pnl" :class="h.pnl_pct>=0?'up':'down'">
+              {{ h.pnl_pct>=0?'+':'' }}{{ h.pnl_pct }}%
+            </td>
+            <td style="color:var(--text2);font-size:12px">{{ h.buy_date }}</td>
+            <td><span class="tag" :class="h.strategy==='多因子模型'?'buy':'pending'">{{ h.strategy }}</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Market Overview Tab -->
+  <div v-show="tab==='overview'">
+    <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;">
+      <button class="wl-btn" @click="loadMarketOverview(true)" :disabled="moLoading">
+        {{ moLoading ? '加载中...' : '刷新数据' }}
+      </button>
+      <span v-if="moLoading" style="color:var(--accent);font-size:12px;">拉取15天全市场数据，约需20秒...</span>
+      <span v-if="moLoaded" style="color:var(--text2);font-size:12px;">数据日期: {{ mo.trade_date }}</span>
+    </div>
+
+    <div v-if="moLoading" class="empty">正在加载市场数据，请稍候...</div>
+    <div v-else-if="!mo.dates||!mo.dates.length" class="empty">点击"刷新数据"加载市场全貌</div>
+    <div v-else>
+      <!-- 概览统计 -->
+      <div class="mo-stats">
+        <div class="mo-stat">
+          <div class="label">涨停</div>
+          <div class="value" style="color:var(--green)">{{ mo.limit_up?.[0] || 0 }}</div>
+        </div>
+        <div class="mo-stat">
+          <div class="label">跌停</div>
+          <div class="value" style="color:var(--red)">{{ mo.limit_down?.[0] || 0 }}</div>
+        </div>
+        <div class="mo-stat">
+          <div class="label">上涨</div>
+          <div class="value" style="color:var(--green)">{{ mo.up_count?.[0] || 0 }}</div>
+        </div>
+        <div class="mo-stat">
+          <div class="label">下跌</div>
+          <div class="value" style="color:var(--red)">{{ mo.down_count?.[0] || 0 }}</div>
+        </div>
+        <div class="mo-stat">
+          <div class="label">成交额(亿)</div>
+          <div class="value" style="color:var(--accent)">{{ mo.total_volume?.[0]?.toLocaleString() || 0 }}</div>
+        </div>
+      </div>
+
+      <!-- 指数走势 -->
+      <div class="chart-row">
+        <div class="chart-box" v-for="(idx,code) in mo.indices" :key="code">
+          <div class="chart-title">
+            <span>{{ idx.name }}</span>
+            <span class="pct" :style="{color:idx.data?.length&&idx.data[idx.data.length-1].pct_chg>=0?'var(--green)':'var(--red)'}">
+              {{ idx.data?.length ? (idx.data[idx.data.length-1].pct_chg>=0?'+':'') + idx.data[idx.data.length-1].pct_chg + '%' : '' }}
+              {{ idx.data?.length ? idx.data[idx.data.length-1].close : '' }}
+            </span>
+          </div>
+          <svg class="chart" viewBox="0 0 300 80" v-if="idx.data&&idx.data.length">
+            <line x1="0" y1="40" x2="300" y2="40" class="grid"/>
+            <polyline :points="makeChartPoints(idx.data.map(d=>d.close),300,80)" stroke="var(--accent)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 涨跌家数趋势 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">涨跌家数趋势（15日）</div>
+        <svg class="chart" viewBox="0 0 600 100" style="height:100px">
+          <line x1="0" y1="50" x2="600" y2="50" class="grid"/>
+          <polyline :points="makeChartPoints(mo.up_count,600,100)" stroke="var(--green)" stroke-width="1.5"/>
+          <polyline :points="makeChartPoints(mo.down_count,600,100)" stroke="var(--red)" stroke-width="1.5"/>
+        </svg>
+        <div style="display:flex;gap:16px;margin-top:6px;font-size:11px;color:var(--text2)">
+          <span><span style="color:var(--green)">■</span> 上涨</span>
+          <span><span style="color:var(--red)">■</span> 下跌</span>
+        </div>
+      </div>
+
+      <!-- 成交量趋势 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">全市场成交额趋势（亿元）</div>
+        <svg class="chart" viewBox="0 0 600 100" style="height:100px">
+          <polyline :points="makeChartPoints(mo.total_volume,600,100)" stroke="var(--accent)" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- 涨跌停趋势 -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">涨跌停趋势（15日）</div>
+        <svg class="chart" viewBox="0 0 600 100" style="height:100px">
+          <line x1="0" y1="50" x2="600" y2="50" class="grid"/>
+          <polyline :points="makeChartPoints(mo.limit_up,600,100)" stroke="var(--green)" stroke-width="1.5"/>
+          <polyline :points="makeChartPoints(mo.limit_down,600,100)" stroke="var(--red)" stroke-width="1.5"/>
+        </svg>
+        <div style="display:flex;gap:16px;margin-top:6px;font-size:11px;color:var(--text2)">
+          <span><span style="color:var(--green)">■</span> 涨停</span>
+          <span><span style="color:var(--red)">■</span> 跌停</span>
+        </div>
+      </div>
+
+      <!-- 成交量 TOP 20 -->
+      <div class="card">
+        <div class="card-title">成交量 TOP 20</div>
+        <table v-if="mo.top_volume_stocks&&mo.top_volume_stocks.length">
+          <tr><th>#</th><th>代码</th><th>名称</th><th>收盘价</th><th>涨跌%</th><th>成交量</th><th>成交额(亿)</th></tr>
+          <tr v-for="(s,i) in mo.top_volume_stocks" :key="s.ts_code">
+            <td>{{ i+1 }}</td>
+            <td style="color:var(--accent)">{{ s.ts_code }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.close }}</td>
+            <td :style="{color:s.pct_chg>0?'var(--green)':s.pct_chg<0?'var(--red)':'var(--text2)'}">
+              {{ s.pct_chg>=0?'+':'' }}{{ s.pct_chg }}%
+            </td>
+            <td>{{ formatVol(s.vol) }}</td>
+            <td>{{ s.amount }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watchlist Tab -->
+  <div v-show="tab==='watchlist'">
+    <div class="wl-form">
+      <input class="wl-input" v-model="newWatchCode" placeholder="股票代码 如 600519.SH" @keyup.enter="addWatchStock">
+      <input class="wl-input" v-model="newWatchName" placeholder="股票名称（可选）" @keyup.enter="addWatchStock">
+      <button class="wl-btn" @click="addWatchStock">添加关注</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px" v-if="watchlist.length">
+      <div class="card-title">📋 关注列表（{{ watchlist.length }} 只）</div>
+      <table>
+        <tr><th>代码</th><th>名称</th><th>添加时间</th><th>操作</th></tr>
+        <tr v-for="w in watchlist" :key="w.ts_code">
+          <td style="color:var(--accent)">{{ w.ts_code }}</td>
+          <td>{{ w.stock_name }}</td>
+          <td style="color:var(--text2);font-size:12px">{{ w.added_at?.slice(0,10) }}</td>
+          <td>
+            <button class="btn-sm confirm" @click="analyzeStock(w.ts_code)" :disabled="analyzingCode===w.ts_code">
+              {{ analyzingCode===w.ts_code ? '分析中...' : '分析' }}
+            </button>
+            <button class="btn-sm" style="margin-left:6px;color:var(--red)" @click="removeWatchStock(w.ts_code)">删除</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div v-else class="empty">暂无关注股票，请添加代码后点击分析</div>
+
+    <!-- 分析结果 -->
+    <div v-if="analysisResult.ts_code" class="analysis-card">
+      <div class="stock-header">
+        <h3>{{ analysisResult.name }} ({{ analysisResult.ts_code }})</h3>
+        <div>
+          <span style="font-size:20px;font-weight:700;margin-right:8px"
+                :style="{color:analysisResult.current?.pct_chg>=0?'var(--green)':'var(--red)'}">
+            {{ analysisResult.current?.close }}
+          </span>
+          <span :style="{color:analysisResult.current?.pct_chg>=0?'var(--green)':'var(--red)'}">
+            {{ analysisResult.current?.pct_chg>=0?'+':'' }}{{ analysisResult.current?.pct_chg }}%
+          </span>
+          <span class="trend-tag" style="margin-left:10px"
+                :class="analysisResult.current?.trend==='上升趋势'?'up':analysisResult.current?.trend==='下降趋势'?'down':'flat'">
+            {{ analysisResult.current?.trend }}
+          </span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;color:var(--text2);font-size:13px;line-height:1.6">
+        {{ analysisResult.current?.description }}
+      </div>
+
+      <div class="analysis-grid">
+        <!-- 位置分析 -->
+        <div class="analysis-section">
+          <h4>位置分析</h4>
+          <div style="font-size:13px;line-height:1.8;color:var(--text2)">
+            <div>{{ analysisResult.position?.description }}</div>
+            <div style="margin-top:8px">
+              <span style="color:var(--accent)">RSI:</span> {{ analysisResult.position?.rsi }}
+              <span style="margin-left:12px;color:var(--accent)">MACD柱:</span> {{ analysisResult.position?.macd_hist }}
+              <span style="margin-left:12px;color:var(--accent)">KDJ:</span>
+              {{ analysisResult.position?.k }}/{{ analysisResult.position?.d }}/{{ analysisResult.position?.j }}
+            </div>
+            <div style="margin-top:4px">
+              <span style="color:var(--accent)">布林带:</span>
+              {{ analysisResult.position?.boll_lower }} / {{ analysisResult.position?.boll_mid }} / {{ analysisResult.position?.boll_upper }}
+            </div>
+            <div style="margin-top:4px">
+              <span style="color:var(--red)">支撑位:</span>
+              <span v-for="s in analysisResult.position?.support_levels" :key="s"
+                    style="margin-left:6px;padding:1px 6px;background:rgba(231,76,60,.1);border-radius:3px;color:var(--green);font-size:12px">
+                {{ s }}
+              </span>
+            </div>
+            <div style="margin-top:4px">
+              <span style="color:var(--red)">阻力位:</span>
+              <span v-for="r in analysisResult.position?.resistance_levels" :key="r"
+                    style="margin-left:6px;padding:1px 6px;background:rgba(63,185,80,.1);border-radius:3px;color:var(--red);font-size:12px">
+                {{ r }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 可操作点位 -->
+        <div class="analysis-section">
+          <h4>可操作点位</h4>
+          <div style="margin-bottom:10px">
+            <div style="font-size:12px;color:var(--green);margin-bottom:4px;font-weight:600">买入参考</div>
+            <div class="point-row" v-for="b in analysisResult.actionable?.buy_points" :key="b.price">
+              <span class="point-price" style="color:var(--green)">{{ b.price }}</span>
+              <span style="color:var(--text2);font-size:12px">{{ b.reason }}</span>
+              <span class="point-strength" :class="b.strength==='强'?'strong':'medium'">{{ b.strength }}</span>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            <div style="font-size:12px;color:var(--red);margin-bottom:4px;font-weight:600">卖出参考</div>
+            <div class="point-row" v-for="s in analysisResult.actionable?.sell_points" :key="s.price">
+              <span class="point-price" style="color:var(--red)">{{ s.price }}</span>
+              <span style="color:var(--text2);font-size:12px">{{ s.reason }}</span>
+              <span class="point-strength" :class="s.strength==='强'?'strong':'medium'">{{ s.strength }}</span>
+            </div>
+          </div>
+          <div style="padding-top:8px;border-top:1px solid var(--border);font-size:13px">
+            <span style="color:var(--red);font-weight:600">止损:</span>
+            <span style="color:var(--red);margin-left:6px">{{ analysisResult.actionable?.stop_loss }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- K线走势图 -->
+      <div v-if="analysisChartPoints" class="card" style="margin-top:12px">
+        <div class="card-title">K线走势（60日）</div>
+        <svg class="chart" viewBox="0 0 800 150" style="height:150px">
+          <!-- 布林带区域 -->
+          <polygon :points="analysisBollArea" fill="rgba(88,166,255,.06)"/>
+          <!-- MA20 -->
+          <polyline :points="analysisMa20Points" fill="none" stroke="var(--yellow)" stroke-width="1" stroke-dasharray="4,2"/>
+          <!-- MA5 -->
+          <polyline :points="analysisMa5Points" fill="none" stroke="var(--accent)" stroke-width="1"/>
+          <!-- 收盘价 -->
+          <polyline :points="analysisChartPoints" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+        </svg>
+        <div style="display:flex;gap:16px;margin-top:6px;font-size:11px;color:var(--text2)">
+          <span><span style="color:var(--text)">■</span> 收盘价</span>
+          <span><span style="color:var(--accent)">■</span> MA5</span>
+          <span><span style="color:var(--yellow)">- - MA20</span></span>
+          <span><span style="color:rgba(88,166,255,.3)">■</span> 布林带</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backtest Tab -->
+<div v-show="tab==='backtest'">
+  <div style="display:flex;gap:10px;margin-bottom:16px;">
+    <button class="btn-sm" @click="runBacktest" :disabled="btLoading" style="flex:0 0 auto;">
+      {{ btLoading ? '回测运行中...' : '▶ 运行回测（5年模拟）' }}
+    </button>
+    <span v-if="btLoading" style="color:var(--accent);">生成模拟数据 + 多因子回测，约需 30 秒...</span>
+  </div>
+
+  <div class="summary" v-if="btResult.total_return !== undefined">
+    <div class="stat"><div class="label">累计收益</div><div class="value" :class="btResult.total_return>0?'green':'red'">{{ btResult.total_return }}%</div></div>
+    <div class="stat"><div class="label">年化收益</div><div class="value" :class="btResult.cagr>0?'green':'red'">{{ btResult.cagr }}%</div></div>
+    <div class="stat"><div class="label">夏普比率</div><div class="value" :class="btResult.sharpe>1?'green':'yellow'">{{ btResult.sharpe }}</div></div>
+    <div class="stat"><div class="label">最大回撤</div><div class="value red">{{ btResult.max_drawdown }}%</div></div>
+    <div class="stat"><div class="label">胜率</div><div class="value green">{{ btResult.win_rate }}%</div></div>
+    <div class="stat"><div class="label">盈亏比</div><div class="value">{{ btResult.profit_loss_ratio }}</div></div>
+    <div class="stat"><div class="label">交易次数</div><div class="value">{{ btResult.total_trades }}</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px" v-if="btNav.length">
+    <div class="card-title">📈 净值曲线</div>
+    <div style="height:200px;position:relative;margin-top:8px;">
+      <svg viewBox="0 0 1000 200" style="width:100%;height:200px;">
+        <polyline :points="btNavStr" fill="none" stroke="var(--green)" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div v-if="!btResult.total_return && !btLoading" class="empty" style="margin-top:40px;">点击"运行回测"查看结果</div>
+</div>
 </div>
 
 <script>
@@ -295,7 +793,7 @@ createApp({
     const sellCount=computed(()=>(results.value.signals||[]).filter(s=>s.action==='卖出').length);
     const riskColor=computed(()=>{
       const r=results.value.risk_level||'';
-      if(r.includes('高'))return'var(--red)';if(r.includes('中'))return'var(--yellow)';return'var(--green)';
+      if(r.includes('高'))return'var(--green)';if(r.includes('中'))return'var(--yellow)';return'var(--red)';
     });
 
     const marketData=computed(()=>{
@@ -305,6 +803,31 @@ createApp({
         ts_code:r.ts_code,close:r.close,pct_chg:r.pct_chg,vol:r.vol||0,amount:r.amount||0,
       }));
     });
+
+    const selectedSector=ref('');
+    const sectorStocks=computed(()=>{
+      if(!selectedSector.value)return[];
+      const sectors=results.value.hot_sectors||[];
+      const sec=sectors.find(s=>s.industry===selectedSector.value);
+      return sec?sec.stocks:[];
+    });
+    const sectorInfo=computed(()=>{
+      if(!selectedSector.value)return null;
+      const sectors=results.value.hot_sectors||[];
+      return sectors.find(s=>s.industry===selectedSector.value)||null;
+    });
+
+    // ── 账户持仓 ──
+    const account=ref({});
+    const accountLoading=ref(false);
+    const loadAccount=async()=>{
+      accountLoading.value=true;
+      try{
+        const r=await fetch('/api/account');
+        account.value=await r.json();
+      }catch(e){}
+      accountLoading.value=false;
+    };
 
     const agentCards=computed(()=>{
       const names=['数据 Agent','舆论 Agent','分析 Agent','策略 Agent','风控 Agent','执行 Agent'];
@@ -347,10 +870,177 @@ createApp({
       }catch(e){}
     };
 
+    // ── 回测 ──
+    const btResult=ref({});
+    const btLoading=ref(false);
+    const btNav=computed(()=>{
+      const nav=btResult.value.daily_nav;
+      if(!nav||!nav.length)return[];
+      const minV=Math.min(...nav.map(n=>n[1]));
+      const maxV=Math.max(...nav.map(n=>n[1]));
+      const range=maxV-minV||1;
+      const step=1000/(nav.length-1);
+      return nav.map(([d,n],i)=>({x:i*step,y:200-(n-minV)/range*180}));
+    });
+    const btNavStr=computed(()=>btNav.value.map(p=>`${p.x},${p.y}`).join(' '));
+
+    const runBacktest=async()=>{
+      btLoading.value=true;
+      btResult.value={};
+      try{
+        const r=await fetch('/api/backtest');
+        const d=await r.json();
+        if(d.status==='running'||!d.total_return){
+          // 轮询等待
+          await new Promise(r=>setTimeout(r,5000));
+          const r2=await fetch('/api/backtest/status');
+          const d2=await r2.json();
+          btResult.value=d2;
+        }else{
+          btResult.value=d;
+        }
+      }catch(e){}
+      btLoading.value=false;
+    };
+
+    // ── 市场全貌 ──
+    const mo=ref({});
+    const moLoading=ref(false);
+    const moLoaded=ref(false);
+    const loadMarketOverview=async(force)=>{
+      if(moLoaded.value&&!force)return;
+      try{
+        const sr=await fetch('/api/market-overview/status');
+        const sd=await sr.json();
+        if(sd.status==='done'){
+          const r=await fetch('/api/market-overview');
+          mo.value=await r.json();
+          moLoaded.value=true;
+          return;
+        }
+      }catch(e){}
+      moLoading.value=true;
+      try{await fetch('/api/market-overview/load',{method:'POST'})}catch(e){}
+      for(let i=0;i<60;i++){
+        await new Promise(r=>setTimeout(r,1000));
+        try{
+          const sr=await fetch('/api/market-overview/status');
+          const sd=await sr.json();
+          if(sd.status==='done'){
+            const r=await fetch('/api/market-overview');
+            mo.value=await r.json();
+            moLoaded.value=true;
+            break;
+          }
+        }catch(e){}
+      }
+      moLoading.value=false;
+    };
+
+    const makeChartPoints=(values,w,h)=>{
+      if(!values||!values.length)return'';
+      const minV=Math.min(...values);
+      const maxV=Math.max(...values);
+      const range=maxV-minV||1;
+      const pad=4;
+      const step=w/(values.length-1);
+      return values.map((v,i)=>{
+        const x=i*step;
+        const y=pad+(1-(v-minV)/range)*(h-pad*2);
+        return`${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+    };
+
+    // ── 重点关注 ──
+    const watchlist=ref([]);
+    const newWatchCode=ref('');
+    const newWatchName=ref('');
+    const analysisResult=ref({});
+    const analyzingCode=ref('');
+
+    const loadWatchlist=async()=>{
+      try{
+        const r=await fetch('/api/watchlist');
+        const d=await r.json();
+        watchlist.value=d.watchlist||[];
+      }catch(e){}
+    };
+
+    const addWatchStock=async()=>{
+      const code=newWatchCode.value.trim();
+      if(!code)return;
+      try{
+        await fetch('/api/watchlist',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({ts_code:code,stock_name:newWatchName.value.trim()||code}),
+        });
+        newWatchCode.value='';
+        newWatchName.value='';
+        await loadWatchlist();
+      }catch(e){}
+    };
+
+    const removeWatchStock=async(ts_code)=>{
+      try{
+        await fetch(`/api/watchlist/${ts_code}`,{method:'DELETE'});
+        await loadWatchlist();
+        if(analysisResult.value.ts_code===ts_code)analysisResult.value={};
+      }catch(e){}
+    };
+
+    const analyzeStock=async(ts_code)=>{
+      analyzingCode.value=ts_code;
+      analysisResult.value={};
+      try{
+        const r=await fetch(`/api/watchlist/analyze/${ts_code}`);
+        analysisResult.value=await r.json();
+      }catch(e){}
+      analyzingCode.value='';
+    };
+
+    // 分析图表坐标
+    const analysisChartPoints=computed(()=>{
+      const cd=analysisResult.value.chart_data;
+      if(!cd||!cd.length)return null;
+      return makeChartPoints(cd.map(d=>d.close),800,150);
+    });
+    const analysisMa5Points=computed(()=>{
+      const cd=analysisResult.value.chart_data;
+      if(!cd)return null;
+      const vals=cd.map(d=>d.ma5).filter(v=>v!=null);
+      if(!vals.length)return null;
+      return makeChartPoints(vals,800,150);
+    });
+    const analysisMa20Points=computed(()=>{
+      const cd=analysisResult.value.chart_data;
+      if(!cd)return null;
+      const vals=cd.map(d=>d.ma20).filter(v=>v!=null);
+      if(!vals.length)return null;
+      return makeChartPoints(vals,800,150);
+    });
+    const analysisBollArea=computed(()=>{
+      const cd=analysisResult.value.chart_data;
+      if(!cd||!cd.length)return'';
+      const upper=cd.map(d=>d.boll_upper).filter(v=>v!=null);
+      const lower=cd.map(d=>d.boll_lower).filter(v=>v!=null);
+      if(!upper.length||!lower.length)return'';
+      const upperPts=makeChartPoints(upper,800,150).split(' ');
+      const lowerPts=makeChartPoints(lower,800,150).split(' ');
+      return upperPts.join(' ')+' '+lowerPts.reverse().join(' ');
+    });
+
     onMounted(()=>{setInterval(poll,800);poll();});
 
     return{tab,running,progress,logs,results,agentsStatus,currentDate,agentCards,buyCount,sellCount,riskColor,marketData,
-      sentTag,logClass,formatVol,formatAmt,runPipeline};
+      selectedSector,sectorStocks,sectorInfo,
+      account,accountLoading,loadAccount,
+      mo,moLoading,loadMarketOverview,makeChartPoints,
+      watchlist,newWatchCode,newWatchName,analysisResult,analyzingCode,
+      loadWatchlist,addWatchStock,removeWatchStock,analyzeStock,
+      analysisChartPoints,analysisMa5Points,analysisMa20Points,analysisBollArea,
+      sentTag,logClass,formatVol,formatAmt,runPipeline,
+      btResult,btLoading,btNav,btNavStr,runBacktest};
   }
 }).mount('#app');
 </script>
