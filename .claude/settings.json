@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *)",
+      "Bash(python3 app.py)",
+      "Bash(adb logcat *)",
+      "Bash(adb shell *)",
+      "Bash(adb devices *)",
+      "Bash(adb connect *)",
+      "Bash(adb disconnect *)",
+      "Bash(npx tsc *)",
+      "Bash(npx @harrylabs/llm-wiki-karpathy *)",
+      "Bash(npx tsx *)",
+      "Bash(pip3 show *)",
+      "Bash(gradlew *)",
+      "Bash(open http://*)",
+      "Bash(gh auth status)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)"
+    ]
+  }
+}
